@@ -1,21 +1,49 @@
 /* Home / Questions Worth Exploring — interactive field note reader */
 .feature-card:nth-child(1){--field-note-color:var(--sky)}
 .feature-card:nth-child(2){--field-note-color:var(--tacha)}
-.feature-card .field-note-trigger{
-  align-self:flex-start;display:inline-flex;align-items:center;gap:.6rem;
-  text-align:left;padding:.7rem .85rem;
-  border:2px solid var(--ink);border-radius:0;
-  background:var(--field-note-color,var(--sky));color:var(--ink);
-  font:800 clamp(.82rem,1vw,.95rem)/1.2 var(--title);
-  text-transform:uppercase;letter-spacing:.015em;
-  box-shadow:4px 4px 0 var(--ink);
-  transition:transform .15s ease,box-shadow .15s ease;
+/* The visible section heading itself is the clickable control. */
+.feature-card h3{margin-top:auto}
+.feature-card h3 .field-note-trigger,
+.feature-card h3 .field-note-link{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.5rem;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:.15rem 0;
+  margin:0;
+  box-shadow:none;
+  text-align:left;
+  color:var(--ink);
+  text-decoration:none;
+  text-transform:uppercase;
+  font:800 clamp(1.5rem,2.6vw,2.3rem)/1.08 var(--title);
+  letter-spacing:-.04em;
+  cursor:pointer;
 }
-.feature-card .field-note-trigger:hover,.feature-card .field-note-trigger[aria-expanded="true"]{
-  transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);
+.feature-card h3 .field-note-trigger::after{
+  content:'↘';
+  font:700 .72em/1 var(--title);
+  flex:none;
 }
-.feature-card .field-note-trigger:focus-visible,.field-note-close:focus-visible{
-  outline:3px solid #185f72;outline-offset:4px;
+.feature-card h3 .field-note-trigger[aria-expanded="true"]::after{content:'−'}
+.feature-card h3 .field-note-link::after{
+  content:'↗';
+  font:700 .72em/1 var(--title);
+  flex:none;
+}
+.feature-card h3 .field-note-trigger:hover,
+.feature-card h3 .field-note-link:hover{
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:6px;
+}
+.feature-card h3 .field-note-trigger:focus-visible,
+.feature-card h3 .field-note-link:focus-visible,
+.field-note-close:focus-visible{
+  outline:3px solid #185f72;
+  outline-offset:4px;
 }
 .field-note-panel{
   background:var(--field-note-color,var(--sky));
@@ -57,5 +85,5 @@
   .field-note-panel h2{font-size:clamp(1.8rem,8vw,2.6rem)}
 }
 @media(prefers-reduced-motion:reduce){
-  .feature-card .field-note-trigger{transition:none}
+  .feature-card h3 .field-note-trigger,.feature-card h3 .field-note-link{transition:none}
 }
