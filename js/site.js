@@ -22,9 +22,9 @@ const previews = {
   build:'Build: move ideas toward practical community housing projects.',
   reinvest:'Reinvest: keep community-created value available for future benefit.'
 };
-document.querySelectorAll('[data-network="home"] .node').forEach(node => {
+document.querySelectorAll('[data-network="home"] button.node').forEach(node => {
   node.addEventListener('click', () => {
-    document.querySelectorAll('[data-network="home"] .node').forEach(n => n.setAttribute('aria-pressed', String(n === node)));
+    document.querySelectorAll('[data-network="home"] button.node').forEach(n => n.setAttribute('aria-pressed', String(n === node)));
     const label = document.getElementById('home-node-label');
     if (label) label.textContent = previews[node.dataset.node] || previews.commons;
   });
