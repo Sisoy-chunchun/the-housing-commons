@@ -1,0 +1,61 @@
+/* Home / Questions Worth Exploring — interactive field note reader */
+.feature-card:nth-child(1){--field-note-color:var(--sky)}
+.feature-card:nth-child(2){--field-note-color:var(--tacha)}
+.feature-card .field-note-trigger{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:.6rem;
+  text-align:left;padding:.7rem .85rem;
+  border:2px solid var(--ink);border-radius:0;
+  background:var(--field-note-color,var(--sky));color:var(--ink);
+  font:800 clamp(.82rem,1vw,.95rem)/1.2 var(--title);
+  text-transform:uppercase;letter-spacing:.015em;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.feature-card .field-note-trigger:hover,.feature-card .field-note-trigger[aria-expanded="true"]{
+  transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);
+}
+.feature-card .field-note-trigger:focus-visible,.field-note-close:focus-visible{
+  outline:3px solid #185f72;outline-offset:4px;
+}
+.field-note-panel{
+  background:var(--field-note-color,var(--sky));
+  color:var(--ink);
+  border:3px solid var(--ink);
+  box-shadow:8px 8px 0 #222a2a39;
+  padding:clamp(1.25rem,4vw,3.4rem);
+  margin:2rem 0 1rem;
+  scroll-margin-top:7.2rem;
+}
+.field-note-panel[hidden]{display:none!important}
+.field-note-panel:focus{outline:none}
+.field-note-panel .field-note-top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border-bottom:2px solid #222a2a66;padding-bottom:1rem;margin-bottom:1.3rem;
+}
+.field-note-panel .field-note-top .eyebrow{font-size:.8rem}
+.field-note-close{
+  display:inline-flex;align-items:center;gap:.6rem;
+  border:2px solid var(--ink);background:var(--ink);color:var(--sand);
+  padding:.5rem .75rem;min-height:44px;
+  font:800 .8rem/1.2 var(--mono);
+}
+.field-note-close:hover{background:var(--raised)}
+.field-note-panel h2{font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:1.5rem;max-width:850px}
+.field-note-body{max-width:78ch}
+.field-note-body p{
+  font:400 clamp(1.02rem,1.4vw,1.19rem)/1.7 var(--body);
+  margin:0 0 1.25rem;
+}
+.field-note-body h3{
+  font:800 clamp(1.4rem,2.15vw,2rem)/1.14 var(--title);
+  margin:2.2rem 0 .9rem;padding-top:1.25rem;border-top:1px solid #222a2a60;
+}
+.field-note-body p:last-child{margin-bottom:0}
+@media(max-width:720px){
+  .field-note-panel{padding:1.2rem;margin-top:1.4rem;box-shadow:4px 4px 0 #222a2a39}
+  .field-note-panel .field-note-top{align-items:flex-start}
+  .field-note-panel h2{font-size:clamp(1.8rem,8vw,2.6rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature-card .field-note-trigger{transition:none}
+}
